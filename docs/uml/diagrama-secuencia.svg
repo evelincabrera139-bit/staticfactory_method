@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1410" height="898" font-family="DejaVu Sans, Helvetica, sans-serif" font-size="11">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="f" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2b1d14"/></marker><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="none" stroke="#2b1d14"/></marker></defs>
+<text x="705.0" y="30" text-anchor="middle" font-size="15" font-weight="bold">Secuencia · CU-08 Aplicar cupones de descuento en caja</text>
+<line x1="165" y1="106" x2="165" y2="878" stroke="#6b4226" stroke-dasharray="5,4"/>
+<rect x="83" y="60" width="164" height="46" rx="4" fill="#f6efe6" stroke="#6b4226"/>
+<text x="165" y="79" text-anchor="middle" font-size="8" fill="#6b4226">«Actor»</text>
+<text x="165" y="95" text-anchor="middle" font-weight="bold" text-decoration="underline">Cajero</text>
+<line x1="435" y1="106" x2="435" y2="878" stroke="#6b4226" stroke-dasharray="5,4"/>
+<rect x="353" y="60" width="164" height="46" rx="4" fill="#f6efe6" stroke="#6b4226"/>
+<text x="435" y="79" text-anchor="middle" font-size="8" fill="#6b4226">«Raíz»</text>
+<text x="435" y="95" text-anchor="middle" font-weight="bold" text-decoration="underline">:AplicacionCafeteria</text>
+<line x1="705" y1="106" x2="705" y2="878" stroke="#6b4226" stroke-dasharray="5,4"/>
+<rect x="623" y="60" width="164" height="46" rx="4" fill="#f6efe6" stroke="#6b4226"/>
+<text x="705" y="79" text-anchor="middle" font-size="8" fill="#6b4226">«Cliente»</text>
+<text x="705" y="95" text-anchor="middle" font-weight="bold" text-decoration="underline">:CasoUsoAplicarCupones</text>
+<line x1="975" y1="106" x2="975" y2="878" stroke="#6b4226" stroke-dasharray="5,4"/>
+<rect x="893" y="60" width="164" height="46" rx="4" fill="#f6efe6" stroke="#6b4226"/>
+<text x="975" y="79" text-anchor="middle" font-size="8" fill="#6b4226">«Clase · métodos fábrica estáticos»</text>
+<text x="975" y="95" text-anchor="middle" font-weight="bold" text-decoration="underline">Cupon</text>
+<line x1="1245" y1="106" x2="1245" y2="878" stroke="#6b4226" stroke-dasharray="5,4"/>
+<rect x="1163" y="60" width="164" height="46" rx="4" fill="#f6efe6" stroke="#6b4226"/>
+<text x="1245" y="79" text-anchor="middle" font-size="8" fill="#6b4226">«Producto (instancia)»</text>
+<text x="1245" y="95" text-anchor="middle" font-weight="bold" text-decoration="underline">:Cupon</text>
+<line x1="165" y1="136" x2="435" y2="136" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="300.0" y="131" text-anchor="middle">main()</text>
+<line x1="435" y1="174" x2="705" y2="174" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="570.0" y="169" text-anchor="middle">new CasoUsoAplicarCupones()</text>
+<line x1="435" y1="212" x2="705" y2="212" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="570.0" y="207" text-anchor="middle">ejecutar()</text>
+<line x1="705" y1="250" x2="975" y2="250" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="840.0" y="245" text-anchor="middle">porcentaje(10)</text>
+<path d="M975,282 h28 v14 h-26" fill="none" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="1009" y="292">valida 1 ≤ 10 ≤ 50</text>
+<line x1="975" y1="326" x2="1245" y2="326" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="1110.0" y="321" text-anchor="middle">new Cupon(…)  «constructor privado»</text>
+<line x1="975" y1="364" x2="705" y2="364" stroke="#2b1d14" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="840.0" y="359" text-anchor="middle">Cupon BEAR10</text>
+<line x1="705" y1="402" x2="1245" y2="402" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="975.0" y="397" text-anchor="middle">aplicarA($60.00)</text>
+<line x1="1245" y1="440" x2="705" y2="440" stroke="#2b1d14" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="975.0" y="435" text-anchor="middle">$54.00</text>
+<line x1="705" y1="478" x2="975" y2="478" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="840.0" y="473" text-anchor="middle">cortesia()</text>
+<line x1="975" y1="516" x2="705" y2="516" stroke="#2b1d14" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="840.0" y="511" text-anchor="middle">CORTESIA compartida (sin new)</text>
+<line x1="705" y1="554" x2="975" y2="554" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="840.0" y="549" text-anchor="middle">desdeCodigo(&quot;bear15&quot;)</text>
+<path d="M975,586 h28 v14 h-26" fill="none" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="1009" y="596">normaliza &quot;BEAR15&quot; y selecciona porcentaje(15)</text>
+<line x1="975" y1="630" x2="705" y2="630" stroke="#2b1d14" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="840.0" y="625" text-anchor="middle">Cupon BEAR15</text>
+<line x1="705" y1="668" x2="975" y2="668" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="840.0" y="663" text-anchor="middle">montoFijo(&quot;150.00&quot;)</text>
+<path d="M975,700 h28 v14 h-26" fill="none" stroke="#2b1d14" marker-end="url(#f)"/>
+<text x="1009" y="710">valida monto ≤ $100.00</text>
+<line x1="975" y1="744" x2="705" y2="744" stroke="#2b1d14" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="840.0" y="739" text-anchor="middle">IllegalArgumentException (no se crea)</text>
+<line x1="705" y1="782" x2="435" y2="782" stroke="#2b1d14" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="570.0" y="777" text-anchor="middle">bitácora</text>
+<line x1="435" y1="820" x2="165" y2="820" stroke="#2b1d14" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="300.0" y="815" text-anchor="middle">imprime la bitácora</text>
+</svg>

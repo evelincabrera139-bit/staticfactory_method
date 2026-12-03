@@ -1,0 +1,12 @@
+@startuml diagrama-casos-de-uso
+' Diagrama de CASOS DE USO · Patrón Static Factory Method · Cafetería The Bear
+' Exportación: diagrama-casos-de-uso.png / diagrama-casos-de-uso.svg
+title Diagrama de casos de uso · Static Factory Method
+left to right direction
+skinparam shadowing false
+actor Cajero
+rectangle "Sistema Cafetería The Bear" {
+  usecase "CU-08 Aplicar cupones de\ndescuento en caja\n<<Static Factory Method>>" as CU08
+}
+Cajero -- CU08
+@enduml

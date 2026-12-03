@@ -1,0 +1,185 @@
+{
+ "patrones": {
+  "infografia_patron": {
+   "titulo": "Static Factory Method",
+   "es": "Método fábrica estático · Patrón de creación extendido",
+   "definicion": "Técnica en la que una clase ofrece **métodos estáticos con nombre** que devuelven instancias de sí misma, en lugar de exponer **constructores públicos**. Cada método comunica la **intención** de la creación, valida las reglas del dominio y puede **reutilizar** instancias existentes.",
+   "problema": "Con `new Cupon(TipoCupon.PORCENTAJE, 10)` el cajero tendría que adivinar qué significa cada parámetro, y nada impediría crear un cupón de 80 % o de -$5.",
+   "solucion": "El constructor de `Cupon` es **privado**: solo se crea con `Cupon.porcentaje(10)`, `Cupon.montoFijo(\"20.00\")`, `Cupon.cortesia()`, `Cupon.ninguno()` o `Cupon.desdeCodigo(\"BEAR15\")`, que validan antes de construir.",
+   "roles": [
+    [
+     "Producto",
+     "`Cupon` (final)",
+     "Objeto del dominio, inmutable, con constructor privado."
+    ],
+    [
+     "Métodos fábrica estáticos",
+     "`porcentaje`, `montoFijo`, `cortesia`, `ninguno`, `desdeCodigo`",
+     "Crean el cupón; nombre descriptivo y retorno `Cupon`."
+    ],
+    [
+     "Instancias compartidas",
+     "`CORTESIA`, `NINGUNO`",
+     "Se reutilizan: no se crea un objeto nuevo."
+    ],
+    [
+     "Configuración",
+     "`TipoCupon`",
+     "Tipos válidos de descuento."
+    ],
+    [
+     "Cliente",
+     "`CasoUsoAplicarCupones`",
+     "Pide cupones por su nombre y los aplica."
+    ]
+   ],
+   "ventajas": [
+    "Nombres descriptivos: `Cupon.montoFijo(\"20.00\")` se explica solo.",
+    "Validación centralizada: no existen cupones inválidos.",
+    "Puede devolver instancias en caché (`cortesia()`).",
+    "Selecciona la configuración desde la entrada (`desdeCodigo`)."
+   ],
+   "desventajas": [
+    "Una clase con constructor privado no se puede extender por herencia.",
+    "Los métodos estáticos no destacan tanto en la documentación como los constructores.",
+    "La lógica de creación vive en el producto; si crece mucho, conviene una fábrica aparte."
+   ],
+   "cuando": "En objetos de valor del dominio con varias formas de crearse o reglas que deben cumplirse siempre.",
+   "cu": "CU-08 Aplicar cupones de descuento en caja",
+   "codigo": "private Cupon(String codigo, TipoCupon tipo, BigDecimal valor) {…}\n\npublic static Cupon porcentaje(int porcentaje) {\n    if (porcentaje < 1 || porcentaje > PORCENTAJE_MAXIMO) {\n        throw new IllegalArgumentException(\n            \"El porcentaje debe estar entre 1 y 50\");\n    }\n    return new Cupon(\"BEAR\" + porcentaje,\n        TipoCupon.PORCENTAJE, BigDecimal.valueOf(porcentaje));\n}\n\npublic static Cupon cortesia() {\n    return CORTESIA;   // siempre la misma instancia\n}",
+   "analogia": "En caja no se arma un cupón llenando un formulario: se elige del menú de promociones por su nombre —10 %, $20 menos, cortesía— y la cortesía es siempre la misma tarjeta plastificada.",
+   "foto_principal": "mfe-pastel.jpg",
+   "galeria": [
+    [
+     "mfe-cappuccinos.jpg",
+     "Cupon.porcentaje(10): latte de $60.00 → $54.00"
+    ],
+    [
+     "mfe-mocha.jpg",
+     "Cupon.cortesia(): siempre la misma instancia"
+    ]
+   ],
+   "objetivo": "Crear cupones de descuento válidos mediante métodos estáticos con nombre que comuniquen la intención de cada creación.",
+   "problema_lista": [
+    "Los parámetros del constructor no dicen qué se crea.",
+    "Nada impide crear un cupón de 80 % o de -$5.",
+    "Cada cortesía sería un objeto nuevo e idéntico."
+   ],
+   "solucion_lista": [
+    "Constructor privado y clase final.",
+    "Un método estático con nombre por cada intención.",
+    "Validación y selección de configuración en un solo lugar."
+   ],
+   "funcionamiento": [
+    [
+     "Ocultar el constructor",
+     "Cupon(codigo, tipo, valor) es privado y la clase es final."
+    ],
+    [
+     "Nombrar cada creación",
+     "porcentaje, montoFijo, cortesia, ninguno y desdeCodigo devuelven Cupon."
+    ],
+    [
+     "Validar antes de construir",
+     "Porcentaje de 1 a 50 %; monto mayor que $0 y hasta $100 con 2 decimales."
+    ],
+    [
+     "Reutilizar instancias",
+     "cortesia() y ninguno() devuelven siempre el mismo objeto inmutable."
+    ],
+    [
+     "Seleccionar la configuración",
+     "desdeCodigo(\"BEAR15\") normaliza el texto y delega en porcentaje(15)."
+    ]
+   ],
+   "tabla_titulo": "Métodos fábrica y sus reglas",
+   "tabla_columnas": [
+    "Método",
+    "Instancia",
+    "Validación / resultado"
+   ],
+   "copias": [
+    [
+     "porcentaje(int)",
+     "NUEVA",
+     "1 a 50 %; BEAR10 deja el latte de $60 en $54."
+    ],
+    [
+     "montoFijo(String)",
+     "NUEVA",
+     "Mayor que $0, hasta $100 y 2 decimales; MENOS20 → $40."
+    ],
+    [
+     "cortesia()",
+     "COMPARTIDA",
+     "Siempre la misma instancia; precio $0."
+    ],
+    [
+     "ninguno()",
+     "COMPARTIDA",
+     "Objeto nulo: el precio no cambia."
+    ],
+    [
+     "desdeCodigo(String)",
+     "Según el código",
+     "Selecciona el método adecuado; GRATIS100 se rechaza."
+    ]
+   ],
+   "cuando_lista": [
+    "Cuando un objeto se puede crear de varias formas y cada una tiene un significado distinto.",
+    "Cuando hay reglas del dominio que ningún objeto debe saltarse.",
+    "Cuando conviene reutilizar instancias inmutables o traducir una entrada externa."
+   ],
+   "consola_titulo": "RESULTADO (CONSOLA) · cupones creados por nombre y entradas inválidas",
+   "consola": [
+    "Cupon.porcentaje(10)        → BEAR10 (PORCENTAJE)  → $54.00 MXN",
+    "Cupon.montoFijo(\"20.00\")    → MENOS20 (MONTO_FIJO) → $40.00 MXN",
+    "Cupon.cortesia()            → CORTESIA (CORTESIA)  → $0.00 MXN",
+    "Cupon.desdeCodigo(\"bear15\") → BEAR15 (PORCENTAJE)  → $51.00 MXN",
+    "¿cortesia() devuelve siempre la misma instancia? Sí",
+    "Rechazado Cupon.porcentaje(80): El porcentaje debe estar entre 1 y 50",
+    "Rechazado Cupon.montoFijo(\"150.00\"): no puede superar $100.00 MXN",
+    "Rechazado Cupon.desdeCodigo(\"GRATIS100\"): Código de cupón inválido"
+   ],
+   "aplicaciones": [
+    [
+     "Caja de la cafetería",
+     "cupones, propinas y precios creados por nombre."
+    ],
+    [
+     "API de Java",
+     "List.of(), Integer.valueOf(), Optional.empty(), LocalDate.of()."
+    ],
+    [
+     "Objetos de valor",
+     "dinero, fechas, correos o RFC siempre válidos."
+    ],
+    [
+     "Volantes y códigos",
+     "traducir el texto del cliente al objeto correcto."
+    ]
+   ],
+   "resumen": "Constructor privado + métodos estáticos con nombre + validación centralizada = objetos del dominio siempre válidos y fáciles de leer."
+  }
+ },
+ "creditos": {
+  "mfe-pastel.jpg": {
+   "descripcion": "Rebanada de pastel con café",
+   "autor": "Lisa Fotios",
+   "licencia": "Pexels License",
+   "fuente": "https://www.pexels.com/photo/907142/"
+  },
+  "mfe-cappuccinos.jpg": {
+   "descripcion": "Dos cappuccinos en mesa de madera",
+   "autor": "NastyaSensei",
+   "licencia": "Pexels License",
+   "fuente": "https://www.pexels.com/photo/2575835/"
+  },
+  "mfe-mocha.jpg": {
+   "descripcion": "Taza de mocha servida",
+   "autor": "rawpixel",
+   "licencia": "CC0",
+   "fuente": "https://www.rawpixel.com/image/5908558/image-public-domain-coffee-food"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+@startuml diagrama-paquetes
+' Diagrama de PAQUETES · Patrón Static Factory Method · Cafetería The Bear
+' Exportación: diagrama-paquetes.png / diagrama-paquetes.svg
+title Diagrama de paquetes · com.thebear.cafeteria (Static Factory Method)
+skinparam shadowing false
+package "com.thebear.cafeteria" as app {
+  [AplicacionCafeteria (main)]
+}
+package "casosdeuso" as cu {
+  [CasoDeUso + CasoUsoAplicarCupones]
+}
+package "metodofabricaestatico" as sfm {
+  [Cupon, TipoCupon]
+}
+package "util" as u {
+  [Moneda]
+}
+app ..> cu : <<usa>>
+cu ..> sfm : <<usa>>
+sfm ..> u
+@enduml

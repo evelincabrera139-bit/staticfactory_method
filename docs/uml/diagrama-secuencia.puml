@@ -1,0 +1,42 @@
+@startuml diagrama-secuencia
+' =====================================================================
+' Diagrama de SECUENCIA · CU-08 Aplicar cupones de descuento en caja
+' Patrón Static Factory Method · Cafetería The Bear
+' Exportación: diagrama-secuencia.png / diagrama-secuencia.svg
+' =====================================================================
+title Secuencia · CU-08 Aplicar cupones de descuento en caja
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #F6EFE6
+  ParticipantBorderColor #6B4226
+  LifeLineBorderColor #6B4226
+  ArrowColor #2A170D
+}
+
+actor Cajero
+participant ":AplicacionCafeteria" as App <<Raíz>>
+participant ":CasoUsoAplicarCupones" as CU <<Cliente>>
+participant "Cupon" as Clase <<Métodos fábrica estáticos>>
+participant ":Cupon" as Cup <<Producto>>
+
+Cajero -> App : main()
+App -> CU ** : new CasoUsoAplicarCupones()
+App -> CU : ejecutar()
+CU -> Clase : porcentaje(10)
+Clase -> Clase : valida 1 ≤ 10 ≤ 50
+Clase -> Cup ** : new Cupon("BEAR10", PORCENTAJE, 10)  <<privado>>
+Clase --> CU : Cupon BEAR10
+CU -> Cup : aplicarA($60.00)
+Cup --> CU : $54.00
+CU -> Clase : cortesia()
+Clase --> CU : instancia compartida CORTESIA (sin new)
+CU -> Clase : desdeCodigo("bear15")
+Clase -> Clase : normaliza "BEAR15" y selecciona porcentaje(15)
+Clase --> CU : Cupon BEAR15
+CU -> Clase : montoFijo("150.00")
+Clase -> Clase : valida monto ≤ $100.00
+Clase --> CU : IllegalArgumentException("…no puede superar $100.00 MXN")
+note right of CU : el cupón inválido nunca llega a existir
+CU --> App : bitácora
+App --> Cajero : imprime la bitácora
+@enduml

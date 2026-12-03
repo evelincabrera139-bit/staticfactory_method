@@ -1,0 +1,91 @@
+@startuml diagrama-clases
+' =====================================================================
+' Diagrama de CLASES · Patrón Static Factory Method (extendido) · Cafetería The Bear
+' Caso de uso CU-08: aplicar cupones de descuento en caja.
+' Los estereotipos «...» indican el ROL de cada elemento en el patrón.
+' Exportación: diagrama-clases.png / diagrama-clases.svg
+' =====================================================================
+title Static Factory Method · Cupones de descuento (roles del patrón)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F6EFE6
+  BorderColor #6B4226
+  FontColor #2A170D
+}
+skinparam ArrowColor #4A3426
+
+package "com.thebear.cafeteria" {
+  class AplicacionCafeteria <<Raíz de la aplicación>> {
+    + {static} catalogoCasosDeUso() : List<CasoDeUso>
+    + {static} main(argumentos : String[])
+  }
+}
+
+package "com.thebear.cafeteria.casosdeuso" {
+  interface CasoDeUso {
+    + obtenerNombre() : String
+    + obtenerPatron() : String
+    + ejecutar() : List<String>
+  }
+  class CasoUsoAplicarCupones <<Cliente>> {
+    + {static} PRECIO_LATTE : BigDecimal
+    + ejecutar() : List<String>
+  }
+}
+
+package "com.thebear.cafeteria.metodofabricaestatico" {
+  class Cupon <<Producto con métodos fábrica estáticos>> <<final>> {
+    + {static} PORCENTAJE_MAXIMO : int = 50
+    + {static} MONTO_MAXIMO : BigDecimal = 100.00
+    - {static} CORTESIA : Cupon <<instancia compartida>>
+    - {static} NINGUNO : Cupon <<instancia compartida>>
+    - codigo : String {final}
+    - tipo : TipoCupon {final}
+    - valor : BigDecimal {final}
+    - Cupon(codigo : String, tipo : TipoCupon, valor : BigDecimal) <<privado>>
+    .. métodos fábrica estáticos ..
+    + {static} porcentaje(porcentaje : int) : Cupon
+    + {static} montoFijo(monto : String) : Cupon
+    + {static} cortesia() : Cupon
+    + {static} ninguno() : Cupon
+    + {static} desdeCodigo(codigo : String) : Cupon
+    .. validación centralizada ..
+    - {static} convertirMonto(monto : String) : BigDecimal
+    .. comportamiento ..
+    + aplicarA(precio : BigDecimal) : BigDecimal
+    + obtenerCodigo() : String
+    + obtenerTipo() : TipoCupon
+    + obtenerValor() : BigDecimal
+  }
+  enum TipoCupon <<Configuración>> {
+    PORCENTAJE
+    MONTO_FIJO
+    CORTESIA
+    NINGUNO
+  }
+}
+
+package "com.thebear.cafeteria.util" {
+  class Moneda <<utilidad>> {
+    + {static} de(valor : String) : BigDecimal
+    + {static} redondear(monto : BigDecimal) : BigDecimal
+    + {static} formatear(monto : BigDecimal) : String
+  }
+}
+
+CasoDeUso <|.. CasoUsoAplicarCupones
+AplicacionCafeteria ..> CasoUsoAplicarCupones : <<crea>>
+CasoUsoAplicarCupones ..> Cupon : llama a los\nmétodos fábrica
+Cupon --> TipoCupon : tipo
+Cupon ..> Moneda : usa
+
+note right of Cupon
+  Constructor privado y clase final:
+  el único camino para crear un cupón
+  son los métodos con nombre, que
+  validan las reglas del dominio.
+  desdeCodigo() selecciona la
+  configuración y delega en los demás.
+end note
+@enduml
